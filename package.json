@@ -29,9 +29,9 @@
   "devDependencies": {
     "@capacitor/android": "^8.5.2",
     "@capacitor/cli": "^8.5.2",
-    "esbuild": "^0.25.12",
-    "three": "^0.186.1",
-    "playwright": "1.62.1"
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0",
+    "playwright": "1.65.2"
   },
   "dependencies": {
     "@capacitor/app": "^8.0.0",
