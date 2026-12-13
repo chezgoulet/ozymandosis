@@ -8,17 +8,18 @@
 # Why majors are not grouped: they match no group, so each arrives on its own and gets reviewed on
 # its own. A grouped major is a diff nobody reads.
 #
-# Why auto-merge is NOT enabled: the only check that runs on a pull request is `test`. The browsers,
-# android and images jobs run only on push to `testing` and `main`. Auto-merging on `test` alone
-# would land dependency changes that break the end-to-end suite with nobody watching — which is
-# exactly how a regression got through during the dependency pass that produced this file. One PR a
-# week, merged by a person, keeps that gate real. If auto-merge is ever wanted, the browsers job has
-# to run on pull requests first.
+# Where they land (changed 2026-12-13, Christopher: "dependency bumps target testing"): every update
+# opens against `testing`, never `main`. The browsers, android and images jobs run on push to `testing`, so
+# a bump merged there meets the full end-to-end suite before anything reaches `main`, and `main` moves only
+# when a person promotes `testing`. The House deps runner merges a bump into `testing` only when: it is
+# patch or minor (majors wait for a person, as above), its `test` check is green, it merges cleanly, and
+# `testing`'s own last run is green and idle — one bump per run, so a red suite names its cause.
 version: 2
 
 updates:
   - package-ecosystem: npm
     directory: "/"
+    target-branch: testing
     schedule:
       interval: weekly
       day: monday
@@ -35,6 +36,7 @@ updates:
 
   - package-ecosystem: github-actions
     directory: "/"
+    target-branch: testing
     schedule:
       interval: weekly
       day: monday
